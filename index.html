@@ -175,7 +175,7 @@
     <span id="themeLabel">الوضع الليلي</span>
   </button>
   <div class="brand">فهرس مقاطع ياسر البصري<span class="dot">.</span></div>
-  <p class="tagline">مكتبة نصية لمواضيع القناة: ابحث عن «القلق» أو «علاج الاكتئاب» ويظهر لك المقطع من اللحظة التي يتكلم فيها عنه، مع موجز لكلامه</p>
+  <p class="tagline">فهرس نصي لمقاطع الشيخ ياسر البصري، مرتب موضوعاً موضوعاً: اكتب ما يشغل بالك - «القلق»، «الوسواس»، «علاج الاكتئاب» - لتصل إلى المقطع من اللحظة التي يتكلم فيها عنه، مع موجز لأهم ما قال</p>
 </header>
 
 <div class="wrap">
@@ -196,12 +196,12 @@
 </div>
 
 <footer>
-  <div>القناة: <a href="https://www.youtube.com/@YasserAlbasri" target="_blank" rel="noopener">ياسر حمد ملوح البصري التميمي</a><span class="sep">·</span>عدد المقاطع المفهرسة: 30</div>
+  <div>القناة: <a href="https://www.youtube.com/@YasserAlbasri" target="_blank" rel="noopener">ياسر حمد ملوح البصري التميمي</a></div>
   <div>النصوص من ترجمات يوتيوب الآلية وقد تحتوي أخطاء تفريغ</div>
 </footer>
 
 <script src="data.js"></script>
-<script src="data1.js?v=1795906861"></script>
+<script src="data1.js?v=1795907139"></script>
 <script>
 (function(){
   var VIDEOS = window.VIDEOS || [];
@@ -303,7 +303,7 @@
       list = [];
       var seen = {};
       entries.forEach(function(e){ if (!seen[e.v.id]){ seen[e.v.id]=1; list.push(e); } });
-      statsEl.textContent = 'كل المقاطع ('+Object.keys(seen).length+') - اكتب كلمة أو موضوعاً للبحث في النصوص';
+      statsEl.textContent = 'كل المقاطع - اكتب كلمة أو موضوعاً للبحث في النصوص';
     } else {
       list = entries.filter(function(e){
         return terms.every(function(w){ return e.nx.indexOf(w)>=0 || e.nt.indexOf(w)>=0 || e.ns.indexOf(w)>=0; });
@@ -318,7 +318,7 @@
         });
         return {e:e, s:s};
       }).sort(function(a,b){ return b.s-a.s; }).map(function(x){ return x.e; });
-      statsEl.textContent = list.length ? ('النتائج: '+list.length+' موضع في المقاطع') : '';
+      statsEl.textContent = '';
     }
     if (!list.length){
       resEl.innerHTML = '<div class="empty">لا توجد نتائج تطابق بحثك. جرّب كلمة أعم أو مرادفاً.</div>';
@@ -327,12 +327,12 @@
     var html = '';
     var lim = Math.min(list.length, 60);
     for (var i=0;i<lim;i++) html += card(list[i], terms);
-    if (list.length>lim) html += '<div class="empty">+'+(list.length-lim)+' نتيجة أخرى - حدّد بحثك أكثر</div>';
+    if (list.length>lim) html += '<div class="empty">توجد نتائج أخرى - حدّد بحثك أكثر</div>';
     resEl.innerHTML = html;
   }
 
   /* ---- topic chips ---- */
-  var TOPICS = ['القلق','نوبات الهلع','الاكتئاب','الوسواس','التفكير الزائد','العادة السرية','الزواج','التربية','الستيرويدات','الكيتو'];
+  var TOPICS = ['القلق','الوسواس','نوبات الهلع','الاكتئاب','التفكير الزائد','الثقة بالنفس','العادة السرية','الزواج','الخلافات الزوجية','سيكولوجية النساء','التربية','الأحكام الفقهية'];
   var chipsEl = document.getElementById('chips');
   TOPICS.forEach(function(t){
     var b = document.createElement('button');
