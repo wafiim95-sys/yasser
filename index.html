@@ -5,59 +5,222 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>فهرس مقاطع ياسر البصري</title>
 <meta name="description" content="فهرس مقاطع يوتيوب مكتوبة النص - ابحث في نصوص المقاطع ومواضيعها">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root { --accent:#c4302b; --bg:#f7f7f8; --card:#fff; --ink:#1a1a1a; --muted:#6b7280; --line:#e5e7eb; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:"Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
-  header { background:linear-gradient(135deg,#1f2937,#111827); color:#fff; padding:2.2rem 1rem 1.6rem; text-align:center; }
-  header h1 { font-size:1.5rem; margin-bottom:.3rem; }
-  header p { color:#9ca3af; font-size:.95rem; max-width:640px; margin:0 auto; }
-  .wrap { max-width:860px; margin:0 auto; padding:1rem; }
-  .searchbox { position:sticky; top:0; z-index:10; background:var(--bg); padding:.8rem 0 .6rem; }
-  .searchbox input { width:100%; padding:.9rem 1.1rem; font-size:1.1rem; border:2px solid var(--line); border-radius:14px; outline:none; background:#fff; font-family:inherit; }
-  .searchbox input:focus { border-color:var(--accent); }
-  .stats { color:var(--muted); font-size:.85rem; padding:.2rem .3rem .8rem; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1rem 1.1rem; margin-bottom:.9rem; }
-  .card h2 { font-size:1.02rem; margin-bottom:.3rem; }
-  .card h2 a { color:var(--ink); text-decoration:none; }
-  .card h2 a:hover { color:var(--accent); }
-  .meta { color:var(--muted); font-size:.8rem; margin-bottom:.45rem; display:flex; gap:.9rem; flex-wrap:wrap; }
-  .sum { background:#eef6ff; border-right:3px solid #3b82f6; border-radius:8px; padding:.5rem .7rem; font-size:.92rem; margin:.4rem 0; }
-  .snippet { background:#fef9e7; border-radius:8px; padding:.5rem .7rem; font-size:.9rem; margin:.4rem 0; }
-  mark { background:#fde68a; padding:0 .1em; border-radius:3px; }
-  .actions { display:flex; gap:.6rem; margin-top:.6rem; flex-wrap:wrap; }
-  .btn { display:inline-block; padding:.45rem 1rem; border-radius:10px; font-size:.88rem; text-decoration:none; border:1px solid var(--line); color:var(--ink); background:#fff; cursor:pointer; font-family:inherit; }
-  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-  .btn.primary:hover { background:#a52823; }
-  .transcript { display:none; margin-top:.8rem; border-top:1px dashed var(--line); padding-top:.8rem; max-height:420px; overflow-y:auto; font-size:.92rem; }
-  .transcript.open { display:block; }
-  .empty { text-align:center; color:var(--muted); padding:2.5rem 1rem; }
-  footer { text-align:center; color:var(--muted); font-size:.8rem; padding:1.6rem 1rem 2.4rem; }
-  footer a { color:var(--muted); }
+  :root {
+    --bg: #f6f4ee;
+    --bg-soft: #efece3;
+    --card: #ffffff;
+    --ink: #22302c;
+    --ink-soft: #4c5c57;
+    --muted: #7d8a85;
+    --line: #e4e0d4;
+    --accent: #2f7d6b;
+    --accent-deep: #1f5c4f;
+    --accent-ink: #ffffff;
+    --hero1: #10312c;
+    --hero2: #1c5147;
+    --sum-bg: #eef5f2;
+    --sum-edge: #2f7d6b;
+    --snip-bg: #fbf6e9;
+    --mark: #f3d47e;
+    --shadow: 0 1px 2px rgba(31, 60, 52, .06), 0 6px 22px rgba(31, 60, 52, .07);
+    --shadow-hover: 0 4px 8px rgba(31, 60, 52, .08), 0 14px 34px rgba(31, 60, 52, .12);
+  }
+  [data-theme="dark"] {
+    --bg: #101816;
+    --bg-soft: #16211e;
+    --card: #182420;
+    --ink: #e9ebe6;
+    --ink-soft: #b9c4be;
+    --muted: #87958f;
+    --line: #27352f;
+    --accent: #4fae97;
+    --accent-deep: #3b8f7b;
+    --accent-ink: #0c1512;
+    --hero1: #0a1412;
+    --hero2: #16332c;
+    --sum-bg: #1c2f2a;
+    --sum-edge: #4fae97;
+    --snip-bg: #26271c;
+    --mark: #7a6420;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    --shadow-hover: 0 4px 10px rgba(0,0,0,.4), 0 16px 38px rgba(0,0,0,.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.8;
+    transition: background .3s, color .3s;
+  }
+
+  /* ---------- hero ---------- */
+  header {
+    background:
+      radial-gradient(1100px 340px at 85% -60px, rgba(255,255,255,.07), transparent 60%),
+      linear-gradient(160deg, var(--hero1), var(--hero2));
+    color: #f2f5f1; padding: clamp(2.4rem, 6vw, 4.2rem) 1rem clamp(4.6rem, 9vw, 6rem);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  header::after {
+    content: ""; position: absolute; inset-inline: 0; bottom: -2px; height: 64px;
+    background: var(--bg);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    transform: scaleX(1.2);
+  }
+  .brand { font-family: "Amiri", serif; font-size: clamp(1.9rem, 5vw, 2.7rem); font-weight: 700; letter-spacing: .2px; }
+  .brand .dot { color: #8fd3c3; }
+  header .tagline { color: #b9cdc5; font-size: clamp(.95rem, 2.4vw, 1.08rem); max-width: 620px; margin: .5rem auto 0; }
+  .theme-btn {
+    position: absolute; top: 1rem; inset-inline-start: 1rem; z-index: 3;
+    background: rgba(255,255,255,.1); color: #e8efeb; border: 1px solid rgba(255,255,255,.22);
+    border-radius: 999px; padding: .35rem .9rem; font-family: inherit; font-size: .82rem; cursor: pointer;
+    display: inline-flex; align-items: center; gap: .4rem; backdrop-filter: blur(4px);
+  }
+  .theme-btn:hover { background: rgba(255,255,255,.18); }
+
+  /* ---------- search ---------- */
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 1rem 1rem; position: relative; z-index: 2; }
+  .search-panel { margin-top: clamp(-4.2rem, -7vw, -3.4rem); }
+  .search-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: var(--shadow); padding: 1rem;
+  }
+  .search-row { display: flex; align-items: center; gap: .6rem; }
+  .search-row .icon { flex: 0 0 auto; color: var(--accent); display: flex; }
+  .search-row input {
+    flex: 1; border: none; outline: none; background: transparent; color: var(--ink);
+    font-family: inherit; font-size: clamp(1.05rem, 3vw, 1.25rem); padding: .55rem .2rem;
+  }
+  .search-row input::placeholder { color: var(--muted); }
+  .clear-btn {
+    border: none; background: var(--bg-soft); color: var(--ink-soft); width: 34px; height: 34px;
+    border-radius: 50%; font-size: 1rem; cursor: pointer; display: none; align-items: center; justify-content: center;
+  }
+  .clear-btn.show { display: inline-flex; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; justify-content: center; }
+  .chip {
+    border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink-soft);
+    border-radius: 999px; padding: .32rem .95rem; font-family: inherit; font-size: .88rem; cursor: pointer;
+    transition: all .18s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent-deep); background: var(--sum-bg); }
+  [data-theme="dark"] .chip:hover { color: var(--accent); }
+
+  .stats { color: var(--muted); font-size: .86rem; padding: 1rem .3rem .7rem; display: flex; align-items: center; gap: .5rem; }
+  .stats::before { content: ""; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
+
+  /* ---------- result cards ---------- */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 1.15rem 1.25rem 1.05rem; margin-bottom: 1rem; box-shadow: var(--shadow);
+    transition: box-shadow .2s, transform .2s;
+    animation: rise .35s ease both;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .card h2 { font-size: 1.08rem; font-weight: 700; line-height: 1.6; margin-bottom: .45rem; }
+  .card h2 a { color: var(--ink); text-decoration: none; }
+  .card h2 a:hover { color: var(--accent-deep); }
+  [data-theme="dark"] .card h2 a:hover { color: var(--accent); }
+  .meta { color: var(--muted); font-size: .8rem; margin-bottom: .6rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .meta svg { vertical-align: -2px; margin-inline-end: .2rem; }
+  .sum {
+    background: var(--sum-bg); border-inline-start: 3px solid var(--sum-edge);
+    border-radius: 10px; padding: .55rem .8rem; font-size: .94rem; margin: .5rem 0; color: var(--ink-soft);
+  }
+  .sum b { color: var(--accent-deep); font-weight: 700; }
+  [data-theme="dark"] .sum b { color: var(--accent); }
+  .snippet {
+    background: var(--snip-bg); border-radius: 10px; padding: .55rem .8rem;
+    font-size: .9rem; margin: .5rem 0; color: var(--ink-soft);
+  }
+  mark { background: var(--mark); color: inherit; padding: 0 .12em; border-radius: 4px; font-weight: 700; }
+  .actions { display: flex; gap: .55rem; margin-top: .75rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .5rem 1.05rem; border-radius: 999px; font-size: .88rem; font-weight: 500;
+    text-decoration: none; border: 1px solid var(--line); color: var(--ink-soft);
+    background: var(--card); cursor: pointer; font-family: inherit; transition: all .18s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent-deep); }
+  [data-theme="dark"] .btn:hover { color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+  .btn.primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--accent-ink); }
+  .transcript {
+    display: none; margin-top: .9rem; border-top: 1px dashed var(--line); padding-top: .9rem;
+    max-height: 400px; overflow-y: auto; font-size: .92rem; color: var(--ink-soft);
+  }
+  .transcript.open { display: block; }
+  .empty { text-align: center; color: var(--muted); padding: 3rem 1rem; }
+
+  footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 1.4rem 1rem 2.6rem; line-height: 2; }
+  footer a { color: var(--accent-deep); text-decoration: none; }
+  [data-theme="dark"] footer a { color: var(--accent); }
+  footer .sep { margin: 0 .5rem; opacity: .5; }
+
+  @media (max-width: 560px) {
+    .card { padding: 1rem .95rem .9rem; border-radius: 16px; }
+    .actions .btn { flex: 1 1 auto; justify-content: center; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>فهرس مقاطع ياسر البصري</h1>
-  <p>ابحث في نصوص المقاطع: اكتب موضوعاً مثل «القلق» أو «علاج الاكتئاب» ويظهر لك المقطع من اللحظة التي يتكلم فيها عنه، مع موجز لكلامه</p>
+  <button class="theme-btn" id="themeBtn" type="button">
+    <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <span id="themeLabel">الوضع الليلي</span>
+  </button>
+  <div class="brand">فهرس مقاطع ياسر البصري<span class="dot">.</span></div>
+  <p class="tagline">مكتبة نصية لمواضيع القناة: ابحث عن «القلق» أو «علاج الاكتئاب» ويظهر لك المقطع من اللحظة التي يتكلم فيها عنه، مع موجز لكلامه</p>
 </header>
+
 <div class="wrap">
-  <div class="searchbox">
-    <input id="q" type="search" placeholder="ابحث في نصوص المقاطع..." autofocus>
+  <div class="search-panel">
+    <div class="search-card">
+      <div class="search-row">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input id="q" type="search" placeholder="ابحث في نصوص المقاطع..." autofocus>
+        <button class="clear-btn" id="clearBtn" type="button" aria-label="مسح">✕</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
   </div>
   <div class="stats" id="stats"></div>
   <div id="results"></div>
 </div>
+
 <footer>
-  <div>القناة: <a href="https://www.youtube.com/@YasserAlbasri" target="_blank" rel="noopener">ياسر حمد ملوح البصري التميمي</a> · عدد المقاطع المفهرسة: 30</div>
+  <div>القناة: <a href="https://www.youtube.com/@YasserAlbasri" target="_blank" rel="noopener">ياسر حمد ملوح البصري التميمي</a><span class="sep">·</span>عدد المقاطع المفهرسة: 30</div>
   <div>النصوص من ترجمات يوتيوب الآلية وقد تحتوي أخطاء تفريغ</div>
 </footer>
+
 <script src="data.js"></script>
 <script src="data1.js"></script>
 <script>
 (function(){
   var VIDEOS = window.VIDEOS || [];
 
+  /* ---- theme ---- */
+  var root = document.documentElement;
+  function setTheme(t, save){
+    if (t === 'dark') root.setAttribute('data-theme','dark'); else root.removeAttribute('data-theme');
+    document.getElementById('themeLabel').textContent = (t==='dark') ? 'الوضع النهاري' : 'الوضع الليلي';
+    if (save) try { localStorage.setItem('fihris-theme', t); } catch(e){}
+  }
+  var init = 'light';
+  try { init = localStorage.getItem('fihris-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch(e){}
+  setTheme(init, false);
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
+
+  /* ---- search core ---- */
   function normWithMap(s){
     var out = [], map = [];
     var diac = /[ً-ْٰـ]/;
@@ -74,7 +237,6 @@
     return {n: out.join(''), map: map};
   }
 
-  // one index entry per segment
   var entries = [];
   VIDEOS.forEach(function(v){
     (v.segments||[]).forEach(function(g, gi){
@@ -87,6 +249,7 @@
   var qEl = document.getElementById('q');
   var resEl = document.getElementById('results');
   var statsEl = document.getElementById('stats');
+  var clearBtn = document.getElementById('clearBtn');
 
   function fmtDur(s){
     s = Math.floor(s||0);
@@ -110,6 +273,8 @@
   }
 
   var uid = 0;
+  var icoClock = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var icoPlay = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
   function card(e, terms){
     var v = e.v, g = e.g;
     var sn = null;
@@ -118,10 +283,10 @@
     var id = 'tr' + (++uid);
     var h = '<div class="card">';
     h += '<h2><a href="'+watch+'" target="_blank" rel="noopener">'+esc(v.title)+'</a></h2>';
-    h += '<div class="meta"><span>⏱ من الدقيقة '+fmtDur(g.t)+' إلى '+fmtDur(g.end)+'</span><span>مدة المقطع كاملاً '+fmtDur(v.duration)+'</span>'+(v.date?'<span>📅 '+v.date+'</span>':'')+'</div>';
+    h += '<div class="meta"><span>'+icoClock+' من '+fmtDur(g.t)+' إلى '+fmtDur(g.end)+'</span><span>المقطع كاملاً '+fmtDur(v.duration)+'</span>'+(v.date?'<span>'+v.date+'</span>':'')+'</div>';
     if (g.s) h += '<div class="sum"><b>موجز:</b> '+esc(g.s)+'</div>';
     if (sn) h += '<div class="snippet">'+sn+'</div>';
-    h += '<div class="actions"><a class="btn primary" href="'+watch+'" target="_blank" rel="noopener">▶ شاهد من '+fmtDur(g.t)+'</a>';
+    h += '<div class="actions"><a class="btn primary" href="'+watch+'" target="_blank" rel="noopener">'+icoPlay+' شاهد من '+fmtDur(g.t)+'</a>';
     h += '<a class="btn" href="'+v.url+'" target="_blank" rel="noopener">المقطع من البداية</a>';
     h += '<button class="btn" data-tr="'+id+'">نص هذا المقطع</button></div>';
     h += '<div class="transcript" id="'+id+'">'+esc(g.x)+'</div>';
@@ -131,10 +296,10 @@
 
   function render(){
     var raw = qEl.value.trim();
+    clearBtn.classList.toggle('show', !!raw);
     var terms = normWithMap(raw).n.split(/\s+/).filter(function(w){return w.length>0;});
     var list;
     if (!terms.length){
-      // browse mode: latest videos, first segment of each
       list = [];
       var seen = {};
       entries.forEach(function(e){ if (!seen[e.v.id]){ seen[e.v.id]=1; list.push(e); } });
@@ -166,15 +331,26 @@
     resEl.innerHTML = html;
   }
 
+  /* ---- topic chips ---- */
+  var TOPICS = ['القلق','نوبات الهلع','الاكتئاب','الوسواس','التفكير الزائد','العادة السرية','الزواج','التربية','الستيرويدات','الكيتو'];
+  var chipsEl = document.getElementById('chips');
+  TOPICS.forEach(function(t){
+    var b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.textContent = t;
+    b.addEventListener('click', function(){ qEl.value = t; qEl.focus(); render(); });
+    chipsEl.appendChild(b);
+  });
+
   resEl.addEventListener('click', function(ev){
     var b = ev.target.closest('button[data-tr]');
     if (!b) return;
     var el = document.getElementById(b.getAttribute('data-tr'));
     if (el){ el.classList.toggle('open'); b.textContent = el.classList.contains('open') ? 'إخفاء النص' : 'نص هذا المقطع'; }
   });
+  clearBtn.addEventListener('click', function(){ qEl.value=''; qEl.focus(); render(); });
 
   var tm;
-  qEl.addEventListener('input', function(){ clearTimeout(tm); tm=setTimeout(render, 180); });
+  qEl.addEventListener('input', function(){ clearTimeout(tm); tm=setTimeout(render, 160); });
   render();
 })();
 </script>
