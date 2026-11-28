@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فهرس مقاطع ياسر البصري</title>
+<meta name="description" content="فهرس مقاطع يوتيوب مكتوبة النص - ابحث في نصوص المقاطع ومواضيعها">
+<style>
+  :root { --accent:#c4302b; --bg:#f7f7f8; --card:#fff; --ink:#1a1a1a; --muted:#6b7280; --line:#e5e7eb; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+  header { background:linear-gradient(135deg,#1f2937,#111827); color:#fff; padding:2.2rem 1rem 1.6rem; text-align:center; }
+  header h1 { font-size:1.5rem; margin-bottom:.3rem; }
+  header p { color:#9ca3af; font-size:.95rem; max-width:640px; margin:0 auto; }
+  .wrap { max-width:860px; margin:0 auto; padding:1rem; }
+  .searchbox { position:sticky; top:0; z-index:10; background:var(--bg); padding:.8rem 0 .6rem; }
+  .searchbox input { width:100%; padding:.9rem 1.1rem; font-size:1.1rem; border:2px solid var(--line); border-radius:14px; outline:none; background:#fff; font-family:inherit; }
+  .searchbox input:focus { border-color:var(--accent); }
+  .stats { color:var(--muted); font-size:.85rem; padding:.2rem .3rem .8rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1rem 1.1rem; margin-bottom:.9rem; }
+  .card h2 { font-size:1.02rem; margin-bottom:.3rem; }
+  .card h2 a { color:var(--ink); text-decoration:none; }
+  .card h2 a:hover { color:var(--accent); }
+  .meta { color:var(--muted); font-size:.8rem; margin-bottom:.45rem; display:flex; gap:.9rem; flex-wrap:wrap; }
+  .sum { background:#eef6ff; border-right:3px solid #3b82f6; border-radius:8px; padding:.5rem .7rem; font-size:.92rem; margin:.4rem 0; }
+  .snippet { background:#fef9e7; border-radius:8px; padding:.5rem .7rem; font-size:.9rem; margin:.4rem 0; }
+  mark { background:#fde68a; padding:0 .1em; border-radius:3px; }
+  .actions { display:flex; gap:.6rem; margin-top:.6rem; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:.45rem 1rem; border-radius:10px; font-size:.88rem; text-decoration:none; border:1px solid var(--line); color:var(--ink); background:#fff; cursor:pointer; font-family:inherit; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.primary:hover { background:#a52823; }
+  .transcript { display:none; margin-top:.8rem; border-top:1px dashed var(--line); padding-top:.8rem; max-height:420px; overflow-y:auto; font-size:.92rem; }
+  .transcript.open { display:block; }
+  .empty { text-align:center; color:var(--muted); padding:2.5rem 1rem; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; padding:1.6rem 1rem 2.4rem; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>فهرس مقاطع ياسر البصري</h1>
+  <p>ابحث في نصوص المقاطع: اكتب موضوعاً مثل «القلق» أو «علاج الاكتئاب» ويظهر لك المقطع من اللحظة التي يتكلم فيها عنه، مع موجز لكلامه</p>
+</header>
+<div class="wrap">
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="ابحث في نصوص المقاطع..." autofocus>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div id="results"></div>
+</div>
+<footer>
+  <div>القناة: <a href="https://www.youtube.com/@YasserAlbasri" target="_blank" rel="noopener">ياسر حمد ملوح البصري التميمي</a> · عدد المقاطع المفهرسة: 30</div>
+  <div>النصوص من ترجمات يوتيوب الآلية وقد تحتوي أخطاء تفريغ</div>
+</footer>
+<script src="data.js"></script>
+<script src="data1.js"></script>
+<script>
+(function(){
+  var VIDEOS = window.VIDEOS || [];
+
+  function normWithMap(s){
+    var out = [], map = [];
+    var diac = /[ً-ْٰـ]/;
+    for (var i=0;i<s.length;i++){
+      var c = s[i];
+      if (diac.test(c)) continue;
+      if (c==='أ'||c==='إ'||c==='آ'||c==='ٱ') c='ا';
+      else if (c==='ى') c='ي';
+      else if (c==='ؤ') c='و';
+      else if (c==='ئ') c='ي';
+      else if (c==='ة') c='ه';
+      out.push(c.toLowerCase()); map.push(i);
+    }
+    return {n: out.join(''), map: map};
+  }
+
+  // one index entry per segment
+  var entries = [];
+  VIDEOS.forEach(function(v){
+    (v.segments||[]).forEach(function(g, gi){
+      var nx = normWithMap(g.x);
+      var ns = normWithMap(g.s||"");
+      entries.push({v:v, g:g, gi:gi, nt:normWithMap(v.title).n, ns:ns.n, nx:nx.n, map:nx.map});
+    });
+  });
+
+  var qEl = document.getElementById('q');
+  var resEl = document.getElementById('results');
+  var statsEl = document.getElementById('stats');
+
+  function fmtDur(s){
+    s = Math.floor(s||0);
+    var h=Math.floor(s/3600), m=Math.floor(s%3600/60), ss=s%60;
+    var mm = (h&&m<10?'0':'')+m, sss=(ss<10?'0':'')+ss;
+    return h? h+':'+mm+':'+sss : mm+':'+sss;
+  }
+  function esc(s){ return (s||"").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function snippet(e, term){
+    var at = e.nx.indexOf(term);
+    if (at < 0) return null;
+    var oStart = e.map[at];
+    var oEnd = e.map[Math.min(at+term.length-1, e.map.length-1)] + 1;
+    var text = e.g.x;
+    var from = Math.max(0, oStart - 70), to = Math.min(text.length, oEnd + 70);
+    var pre = (from>0?'…':'') + text.slice(from, oStart);
+    var hit = text.slice(oStart, oEnd);
+    var post = text.slice(oEnd, to) + (to<text.length?'…':'');
+    return esc(pre)+'<mark>'+esc(hit)+'</mark>'+esc(post);
+  }
+
+  var uid = 0;
+  function card(e, terms){
+    var v = e.v, g = e.g;
+    var sn = null;
+    for (var i=0;i<terms.length;i++){ sn = snippet(e, terms[i]); if (sn) break; }
+    var watch = v.url + '&t=' + Math.floor(g.t) + 's';
+    var id = 'tr' + (++uid);
+    var h = '<div class="card">';
+    h += '<h2><a href="'+watch+'" target="_blank" rel="noopener">'+esc(v.title)+'</a></h2>';
+    h += '<div class="meta"><span>⏱ من الدقيقة '+fmtDur(g.t)+' إلى '+fmtDur(g.end)+'</span><span>مدة المقطع كاملاً '+fmtDur(v.duration)+'</span>'+(v.date?'<span>📅 '+v.date+'</span>':'')+'</div>';
+    if (g.s) h += '<div class="sum"><b>موجز:</b> '+esc(g.s)+'</div>';
+    if (sn) h += '<div class="snippet">'+sn+'</div>';
+    h += '<div class="actions"><a class="btn primary" href="'+watch+'" target="_blank" rel="noopener">▶ شاهد من '+fmtDur(g.t)+'</a>';
+    h += '<a class="btn" href="'+v.url+'" target="_blank" rel="noopener">المقطع من البداية</a>';
+    h += '<button class="btn" data-tr="'+id+'">نص هذا المقطع</button></div>';
+    h += '<div class="transcript" id="'+id+'">'+esc(g.x)+'</div>';
+    h += '</div>';
+    return h;
+  }
+
+  function render(){
+    var raw = qEl.value.trim();
+    var terms = normWithMap(raw).n.split(/\s+/).filter(function(w){return w.length>0;});
+    var list;
+    if (!terms.length){
+      // browse mode: latest videos, first segment of each
+      list = [];
+      var seen = {};
+      entries.forEach(function(e){ if (!seen[e.v.id]){ seen[e.v.id]=1; list.push(e); } });
+      statsEl.textContent = 'كل المقاطع ('+Object.keys(seen).length+') - اكتب كلمة أو موضوعاً للبحث في النصوص';
+    } else {
+      list = entries.filter(function(e){
+        return terms.every(function(w){ return e.nx.indexOf(w)>=0 || e.nt.indexOf(w)>=0 || e.ns.indexOf(w)>=0; });
+      });
+      list = list.map(function(e){
+        var s=0;
+        terms.forEach(function(w){
+          if (e.nt.indexOf(w)>=0) s+=50;
+          if (e.ns.indexOf(w)>=0) s+=20;
+          var p=e.nx.indexOf(w), c=0;
+          while(p>=0 && c<60){ s+=2; p=e.nx.indexOf(w,p+w.length); c++; }
+        });
+        return {e:e, s:s};
+      }).sort(function(a,b){ return b.s-a.s; }).map(function(x){ return x.e; });
+      statsEl.textContent = list.length ? ('النتائج: '+list.length+' موضع في المقاطع') : '';
+    }
+    if (!list.length){
+      resEl.innerHTML = '<div class="empty">لا توجد نتائج تطابق بحثك. جرّب كلمة أعم أو مرادفاً.</div>';
+      return;
+    }
+    var html = '';
+    var lim = Math.min(list.length, 60);
+    for (var i=0;i<lim;i++) html += card(list[i], terms);
+    if (list.length>lim) html += '<div class="empty">+'+(list.length-lim)+' نتيجة أخرى - حدّد بحثك أكثر</div>';
+    resEl.innerHTML = html;
+  }
+
+  resEl.addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-tr]');
+    if (!b) return;
+    var el = document.getElementById(b.getAttribute('data-tr'));
+    if (el){ el.classList.toggle('open'); b.textContent = el.classList.contains('open') ? 'إخفاء النص' : 'نص هذا المقطع'; }
+  });
+
+  var tm;
+  qEl.addEventListener('input', function(){ clearTimeout(tm); tm=setTimeout(render, 180); });
+  render();
+})();
+</script>
+</body>
+</html>
