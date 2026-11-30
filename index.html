@@ -157,24 +157,7 @@
   .transcript.open { display: block; }
   .empty { text-align: center; color: var(--muted); padding: 3rem 1rem; }
 
-  /* ---------- rating & suggestions ---------- */
-  .rate-card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    box-shadow: var(--shadow); padding: .8rem 1.1rem; margin: .2rem 0 1rem;
-    display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
-    animation: rise .35s ease both;
-  }
-  .rate-q { font-size: .95rem; color: var(--ink-soft); font-weight: 700; }
-  .stars { display: flex; gap: .15rem; direction: ltr; }
-  .stars button {
-    border: none; background: transparent; font-size: 1.5rem; line-height: 1; cursor: pointer;
-    color: var(--line); padding: .1rem; transition: transform .15s, color .15s;
-  }
-  .stars button.lit { color: #e8b93d; }
-  .stars button:hover { transform: scale(1.15); }
-  .rate-dismiss { border: none; background: var(--bg-soft); color: var(--ink-soft); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; margin-inline-start: auto; font-size: .8rem; }
-  .rate-thanks { color: var(--accent-deep); font-weight: 700; font-size: .95rem; }
-  [data-theme="dark"] .rate-thanks { color: var(--accent); }
+  /* ---------- suggestions ---------- */
   .sugg { margin: 0 auto 1.2rem; max-width: 520px; }
   .sugg-toggle {
     border: 1px solid var(--line); background: var(--card); color: var(--ink-soft);
@@ -227,12 +210,6 @@
     <div class="chips" id="chips"></div>
   </div>
   <div class="stats" id="stats"></div>
-  <div class="rate-card" id="rateCard" hidden>
-    <span class="rate-q">ما رأيك في الموقع؟ قيّم تجربتك</span>
-    <span class="stars" id="stars"></span>
-    <span class="rate-thanks" id="rateThanks" hidden>شكرًا لتقييمك!</span>
-    <button class="rate-dismiss" id="rateDismiss" type="button" aria-label="إغلاق">✕</button>
-  </div>
   <div id="results"></div>
 </div>
 
@@ -250,25 +227,25 @@
 </footer>
 
 <script src="data.js"></script>
-<script src="data1.js?v=1796071067"></script>
-<script src="data2.js?v=1796071067"></script>
-<script src="data3.js?v=1796071067"></script>
-<script src="data4.js?v=1796071067"></script>
-<script src="data5.js?v=1796071067"></script>
-<script src="data6.js?v=1796071067"></script>
-<script src="data7.js?v=1796071067"></script>
-<script src="data8.js?v=1796071067"></script>
-<script src="data9.js?v=1796071067"></script>
-<script src="data10.js?v=1796071067"></script>
-<script src="data11.js?v=1796071067"></script>
-<script src="data12.js?v=1796071067"></script>
-<script src="data13.js?v=1796071067"></script>
-<script src="data14.js?v=1796071067"></script>
-<script src="data15.js?v=1796071067"></script>
-<script src="data16.js?v=1796071067"></script>
-<script src="data17.js?v=1796071067"></script>
-<script src="data18.js?v=1796071067"></script>
-<script src="data19.js?v=1796071067"></script>
+<script src="data1.js?v=1796071731"></script>
+<script src="data2.js?v=1796071731"></script>
+<script src="data3.js?v=1796071731"></script>
+<script src="data4.js?v=1796071731"></script>
+<script src="data5.js?v=1796071731"></script>
+<script src="data6.js?v=1796071731"></script>
+<script src="data7.js?v=1796071731"></script>
+<script src="data8.js?v=1796071731"></script>
+<script src="data9.js?v=1796071731"></script>
+<script src="data10.js?v=1796071731"></script>
+<script src="data11.js?v=1796071731"></script>
+<script src="data12.js?v=1796071731"></script>
+<script src="data13.js?v=1796071731"></script>
+<script src="data14.js?v=1796071731"></script>
+<script src="data15.js?v=1796071731"></script>
+<script src="data16.js?v=1796071731"></script>
+<script src="data17.js?v=1796071731"></script>
+<script src="data18.js?v=1796071731"></script>
+<script src="data19.js?v=1796071731"></script>
 <script>
 (function(){
   var VIDEOS = window.VIDEOS || [];
@@ -428,7 +405,7 @@
       list.sort(function(a,b){ return b.s-a.s; });
       list = list.map(function(x){ return x.e; });
       statsEl.textContent = '';
-      if (list.length) maybeShowRating();
+
     }
     if (!list.length){
       resEl.innerHTML = '<div class="empty">لا توجد نتائج تطابق بحثك. جرّب كلمة أعم أو مرادفاً.</div>';
@@ -463,7 +440,7 @@
     if (e.key === 'Enter'){ e.preventDefault(); render(); qEl.blur(); }
   });
 
-  /* ---- feedback: rating + suggestions ---- */
+  /* ---- feedback: suggestions ---- */
   var W3F_KEY = '95970267-9ab7-491f-822f-572de017e78c';
   function w3fSend(payload){
     payload.access_key = W3F_KEY;
@@ -474,32 +451,6 @@
       body: JSON.stringify(payload)
     }).then(function(r){ return r.json(); });
   }
-  var rateCard = document.getElementById('rateCard');
-  var starsEl = document.getElementById('stars');
-  var rateThanks = document.getElementById('rateThanks');
-  var rated = false, rateDismissed = false;
-  try { rated = !!localStorage.getItem('fihris-rated'); } catch(e){}
-  var starBtns = [];
-  function paintStars(n){ starBtns.forEach(function(b,i){ b.classList.toggle('lit', i<n); }); }
-  for (var si=1; si<=5; si++){
-    (function(n){
-      var b = document.createElement('button');
-      b.type = 'button'; b.textContent = '\u2605'; b.setAttribute('aria-label', 'تقييم '+n+' من 5');
-      b.addEventListener('mouseenter', function(){ if (!rated) paintStars(n); });
-      b.addEventListener('mouseleave', function(){ if (!rated) paintStars(0); });
-      b.addEventListener('click', function(){
-        paintStars(n); rated = true;
-        try { localStorage.setItem('fihris-rated','1'); } catch(e){}
-        rateThanks.hidden = false;
-        w3fSend({subject:'تقييم موقع الفهرس: '+n+' من 5', message:'تقييم الزائر للموقع: '+n+' من 5', rating:String(n)}).catch(function(){});
-        setTimeout(function(){ rateCard.hidden = true; }, 2500);
-      });
-      starsEl.appendChild(b); starBtns.push(b);
-    })(si);
-  }
-  document.getElementById('rateDismiss').addEventListener('click', function(){ rateDismissed = true; rateCard.hidden = true; });
-  function maybeShowRating(){ if (!rated && !rateDismissed) rateCard.hidden = false; }
-
   var suggToggle = document.getElementById('suggToggle');
   var suggForm = document.getElementById('suggForm');
   var suggText = document.getElementById('suggText');
