@@ -157,6 +157,41 @@
   .transcript.open { display: block; }
   .empty { text-align: center; color: var(--muted); padding: 3rem 1rem; }
 
+  /* ---------- rating & suggestions ---------- */
+  .rate-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: .8rem 1.1rem; margin: .2rem 0 1rem;
+    display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
+    animation: rise .35s ease both;
+  }
+  .rate-q { font-size: .95rem; color: var(--ink-soft); font-weight: 700; }
+  .stars { display: flex; gap: .15rem; direction: ltr; }
+  .stars button {
+    border: none; background: transparent; font-size: 1.5rem; line-height: 1; cursor: pointer;
+    color: var(--line); padding: .1rem; transition: transform .15s, color .15s;
+  }
+  .stars button.lit { color: #e8b93d; }
+  .stars button:hover { transform: scale(1.15); }
+  .rate-dismiss { border: none; background: var(--bg-soft); color: var(--ink-soft); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; margin-inline-start: auto; font-size: .8rem; }
+  .rate-thanks { color: var(--accent-deep); font-weight: 700; font-size: .95rem; }
+  [data-theme="dark"] .rate-thanks { color: var(--accent); }
+  .sugg { margin: 0 auto 1.2rem; max-width: 520px; }
+  .sugg-toggle {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink-soft);
+    border-radius: 999px; padding: .45rem 1.2rem; font-family: inherit; font-size: .86rem; cursor: pointer; transition: all .18s;
+  }
+  .sugg-toggle:hover { border-color: var(--accent); color: var(--accent-deep); }
+  [data-theme="dark"] .sugg-toggle:hover { color: var(--accent); }
+  .sugg-form { margin-top: .8rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: .9rem; text-align: start; }
+  .sugg-form textarea {
+    width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-soft);
+    color: var(--ink); font-family: inherit; font-size: .95rem; padding: .6rem .8rem; resize: vertical; outline: none;
+  }
+  .sugg-form textarea:focus { border-color: var(--accent); }
+  .sugg-form .btn { margin-top: .6rem; }
+  .sugg-msg { font-size: .85rem; margin-top: .5rem; color: var(--accent-deep); font-weight: 700; min-height: 1.2em; }
+  [data-theme="dark"] .sugg-msg { color: var(--accent); }
+
   footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 1.4rem 1rem 2.6rem; line-height: 2; }
   footer a { color: var(--accent-deep); text-decoration: none; }
   [data-theme="dark"] footer a { color: var(--accent); }
@@ -185,41 +220,55 @@
         <span class="icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </span>
-        <input id="q" type="search" placeholder="ابحث في نصوص المقاطع..." autofocus>
+        <input id="q" type="search" enterkeyhint="search" placeholder="ابحث في نصوص المقاطع..." autofocus>
         <button class="clear-btn" id="clearBtn" type="button" aria-label="مسح">✕</button>
       </div>
     </div>
     <div class="chips" id="chips"></div>
   </div>
   <div class="stats" id="stats"></div>
+  <div class="rate-card" id="rateCard" hidden>
+    <span class="rate-q">ما رأيك في الموقع؟ قيّم تجربتك</span>
+    <span class="stars" id="stars"></span>
+    <span class="rate-thanks" id="rateThanks" hidden>شكرًا لتقييمك!</span>
+    <button class="rate-dismiss" id="rateDismiss" type="button" aria-label="إغلاق">✕</button>
+  </div>
   <div id="results"></div>
 </div>
 
 <footer>
+  <div class="sugg">
+    <button class="sugg-toggle" id="suggToggle" type="button">صندوق الشكاوى والاقتراحات</button>
+    <div class="sugg-form" id="suggForm" hidden>
+      <textarea id="suggText" rows="3" placeholder="اكتب شكواك أو اقتراحك هنا (بدون اسم ولا بيانات شخصية)"></textarea>
+      <button class="btn primary" id="suggSend" type="button">إرسال</button>
+      <div class="sugg-msg" id="suggMsg"></div>
+    </div>
+  </div>
   <div>القناة: <a href="https://www.youtube.com/@YasserAlbasri" target="_blank" rel="noopener">ياسر حمد ملوح البصري التميمي</a></div>
   <div>النصوص من ترجمات يوتيوب الآلية وقد تحتوي أخطاء تفريغ</div>
 </footer>
 
 <script src="data.js"></script>
-<script src="data1.js?v=1796047783"></script>
-<script src="data2.js?v=1796047783"></script>
-<script src="data3.js?v=1796047783"></script>
-<script src="data4.js?v=1796047783"></script>
-<script src="data5.js?v=1796047783"></script>
-<script src="data6.js?v=1796047783"></script>
-<script src="data7.js?v=1796047783"></script>
-<script src="data8.js?v=1796047783"></script>
-<script src="data9.js?v=1796047783"></script>
-<script src="data10.js?v=1796047783"></script>
-<script src="data11.js?v=1796047783"></script>
-<script src="data12.js?v=1796047783"></script>
-<script src="data13.js?v=1796047783"></script>
-<script src="data14.js?v=1796047783"></script>
-<script src="data15.js?v=1796047783"></script>
-<script src="data16.js?v=1796047783"></script>
-<script src="data17.js?v=1796047783"></script>
-<script src="data18.js?v=1796047783"></script>
-<script src="data19.js?v=1796047783"></script>
+<script src="data1.js?v=1796071067"></script>
+<script src="data2.js?v=1796071067"></script>
+<script src="data3.js?v=1796071067"></script>
+<script src="data4.js?v=1796071067"></script>
+<script src="data5.js?v=1796071067"></script>
+<script src="data6.js?v=1796071067"></script>
+<script src="data7.js?v=1796071067"></script>
+<script src="data8.js?v=1796071067"></script>
+<script src="data9.js?v=1796071067"></script>
+<script src="data10.js?v=1796071067"></script>
+<script src="data11.js?v=1796071067"></script>
+<script src="data12.js?v=1796071067"></script>
+<script src="data13.js?v=1796071067"></script>
+<script src="data14.js?v=1796071067"></script>
+<script src="data15.js?v=1796071067"></script>
+<script src="data16.js?v=1796071067"></script>
+<script src="data17.js?v=1796071067"></script>
+<script src="data18.js?v=1796071067"></script>
+<script src="data19.js?v=1796071067"></script>
 <script>
 (function(){
   var VIDEOS = window.VIDEOS || [];
@@ -264,6 +313,44 @@
     });
   });
 
+  /* ---- topical relevance helpers ---- */
+  function variantsOf(w){
+    var vs = [w];
+    if (w.indexOf('\u0627\u0644') === 0 && w.length > 3) vs.push(w.slice(2));
+    if (w.length > 3 && '\u0648\u0641\u0628\u0643\u0644'.indexOf(w.charAt(0)) === 0) vs.push(w.slice(1));
+    var out = [];
+    for (var i=0;i<vs.length;i++) if (vs[i].length >= 2 && out.indexOf(vs[i]) < 0) out.push(vs[i]);
+    return out;
+  }
+  function hitPositions(hay, vs){
+    var pos = [], i, p;
+    if (!hay) return pos;
+    for (i=0;i<vs.length;i++){
+      var v = vs[i];
+      p = hay.indexOf(v);
+      while (p >= 0){ pos.push([p, p+v.length]); p = hay.indexOf(v, p+1); }
+    }
+    pos.sort(function(a,b){ return a[0]-b[0]; });
+    var m = [];
+    for (i=0;i<pos.length;i++){
+      var last = m[m.length-1];
+      if (last && pos[i][0] < last[1]){ if (pos[i][1] > last[1]) last[1] = pos[i][1]; }
+      else m.push([pos[i][0], pos[i][1]]);
+    }
+    return m;
+  }
+  function countHits(hay, vs){ return hay ? hitPositions(hay, vs).length : 0; }
+  function effCount(hay, hp){
+    var eff = 0, seen = {}, i, seg, m, k;
+    for (i=0;i<hp.length;i++){
+      seg = hay.slice(Math.max(0, hp[i][0]-20), hp[i][0]);
+      m = seg.match(/(\S+)\s*$/);
+      k = m ? m[1] : '';
+      if (seen[k]) eff += 0.25; else { eff += 1; seen[k] = 1; }
+    }
+    return eff;
+  }
+
   var qEl = document.getElementById('q');
   var resEl = document.getElementById('results');
   var statsEl = document.getElementById('stats');
@@ -278,10 +365,11 @@
   function esc(s){ return (s||"").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
   function snippet(e, term){
-    var at = e.nx.indexOf(term);
+    var vs = variantsOf(term), at = -1, vl = 0, i, p;
+    for (i=0;i<vs.length;i++){ p = e.nx.indexOf(vs[i]); if (p >= 0 && (at < 0 || p < at)){ at = p; vl = vs[i].length; } }
     if (at < 0) return null;
     var oStart = e.map[at];
-    var oEnd = e.map[Math.min(at+term.length-1, e.map.length-1)] + 1;
+    var oEnd = e.map[Math.min(at+vl-1, e.map.length-1)] + 1;
     var text = e.g.x;
     var from = Math.max(0, oStart - 70), to = Math.min(text.length, oEnd + 70);
     var pre = (from>0?'…':'') + text.slice(from, oStart);
@@ -323,20 +411,24 @@
       entries.forEach(function(e){ if (!seen[e.v.id]){ seen[e.v.id]=1; list.push(e); } });
       statsEl.textContent = 'كل المقاطع - اكتب كلمة أو موضوعاً للبحث في النصوص';
     } else {
-      list = entries.filter(function(e){
-        return terms.every(function(w){ return e.nx.indexOf(w)>=0 || e.nt.indexOf(w)>=0 || e.ns.indexOf(w)>=0; });
+      list = [];
+      entries.forEach(function(e){
+        var sc = 0, strong = false, ok = true;
+        for (var ti=0; ti<terms.length; ti++){
+          var vs = variantsOf(terms[ti]);
+          var ct = countHits(e.nt, vs), cs = countHits(e.ns, vs);
+          var hp = hitPositions(e.nx, vs);
+          if (ct===0 && cs===0 && hp.length===0){ ok = false; break; }
+          var ex = effCount(e.nx, hp);
+          if (ct>=1 || cs>=1 || ex>=2) strong = true;
+          sc += 4*ct + 5*cs + Math.min(ex*1.5, 22);
+        }
+        if (ok && strong) list.push({e:e, s:sc});
       });
-      list = list.map(function(e){
-        var s=0;
-        terms.forEach(function(w){
-          if (e.nt.indexOf(w)>=0) s+=50;
-          if (e.ns.indexOf(w)>=0) s+=20;
-          var p=e.nx.indexOf(w), c=0;
-          while(p>=0 && c<60){ s+=2; p=e.nx.indexOf(w,p+w.length); c++; }
-        });
-        return {e:e, s:s};
-      }).sort(function(a,b){ return b.s-a.s; }).map(function(x){ return x.e; });
+      list.sort(function(a,b){ return b.s-a.s; });
+      list = list.map(function(x){ return x.e; });
       statsEl.textContent = '';
+      if (list.length) maybeShowRating();
     }
     if (!list.length){
       resEl.innerHTML = '<div class="empty">لا توجد نتائج تطابق بحثك. جرّب كلمة أعم أو مرادفاً.</div>';
@@ -366,6 +458,66 @@
     if (el){ el.classList.toggle('open'); b.textContent = el.classList.contains('open') ? 'إخفاء النص' : 'نص هذا المقطع'; }
   });
   clearBtn.addEventListener('click', function(){ qEl.value=''; qEl.focus(); render(); });
+
+  qEl.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); render(); qEl.blur(); }
+  });
+
+  /* ---- feedback: rating + suggestions ---- */
+  var W3F_KEY = '95970267-9ab7-491f-822f-572de017e78c';
+  function w3fSend(payload){
+    payload.access_key = W3F_KEY;
+    payload.from_name = 'موقع فهرس مقاطع ياسر البصري';
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json', 'Accept':'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json(); });
+  }
+  var rateCard = document.getElementById('rateCard');
+  var starsEl = document.getElementById('stars');
+  var rateThanks = document.getElementById('rateThanks');
+  var rated = false, rateDismissed = false;
+  try { rated = !!localStorage.getItem('fihris-rated'); } catch(e){}
+  var starBtns = [];
+  function paintStars(n){ starBtns.forEach(function(b,i){ b.classList.toggle('lit', i<n); }); }
+  for (var si=1; si<=5; si++){
+    (function(n){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = '\u2605'; b.setAttribute('aria-label', 'تقييم '+n+' من 5');
+      b.addEventListener('mouseenter', function(){ if (!rated) paintStars(n); });
+      b.addEventListener('mouseleave', function(){ if (!rated) paintStars(0); });
+      b.addEventListener('click', function(){
+        paintStars(n); rated = true;
+        try { localStorage.setItem('fihris-rated','1'); } catch(e){}
+        rateThanks.hidden = false;
+        w3fSend({subject:'تقييم موقع الفهرس: '+n+' من 5', message:'تقييم الزائر للموقع: '+n+' من 5', rating:String(n)}).catch(function(){});
+        setTimeout(function(){ rateCard.hidden = true; }, 2500);
+      });
+      starsEl.appendChild(b); starBtns.push(b);
+    })(si);
+  }
+  document.getElementById('rateDismiss').addEventListener('click', function(){ rateDismissed = true; rateCard.hidden = true; });
+  function maybeShowRating(){ if (!rated && !rateDismissed) rateCard.hidden = false; }
+
+  var suggToggle = document.getElementById('suggToggle');
+  var suggForm = document.getElementById('suggForm');
+  var suggText = document.getElementById('suggText');
+  var suggSend = document.getElementById('suggSend');
+  var suggMsg = document.getElementById('suggMsg');
+  suggToggle.addEventListener('click', function(){ suggForm.hidden = !suggForm.hidden; if (!suggForm.hidden) suggText.focus(); });
+  suggSend.addEventListener('click', function(){
+    var msg = suggText.value.trim();
+    if (!msg){ suggMsg.textContent = 'اكتب رسالتك أولاً'; return; }
+    suggSend.disabled = true; suggMsg.textContent = 'جارٍ الإرسال...';
+    w3fSend({subject:'شكوى أو اقتراح - موقع فهرس ياسر البصري', message: msg})
+      .then(function(d){
+        suggSend.disabled = false;
+        if (d && d.success){ suggMsg.textContent = 'وصلت رسالتك، شكرًا لك'; suggText.value = ''; }
+        else suggMsg.textContent = 'تعذر الإرسال، جرّب مرة أخرى';
+      })
+      .catch(function(){ suggSend.disabled = false; suggMsg.textContent = 'تعذر الإرسال، جرّب مرة أخرى'; });
+  });
 
   var tm;
   qEl.addEventListener('input', function(){ clearTimeout(tm); tm=setTimeout(render, 160); });
