@@ -111,6 +111,7 @@
   [data-theme="dark"] .chip:hover { color: var(--accent); }
 
   .stats { color: var(--muted); font-size: .86rem; padding: 1rem .3rem .7rem; display: flex; align-items: center; gap: .5rem; }
+  .stats:empty { display: none; }
   .stats::before { content: ""; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
 
   /* ---------- result cards ---------- */
@@ -184,6 +185,8 @@
     .card { padding: 1rem .95rem .9rem; border-radius: 16px; }
     .actions .btn { flex: 1 1 auto; justify-content: center; }
   }
+  input[type=search]::-webkit-search-cancel-button, input[type=search]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+  input[type=search]::-ms-clear { display: none; }
 </style>
 </head>
 <body>
@@ -418,10 +421,9 @@
     var terms = normWithMap(raw).n.split(/\s+/).filter(function(w){return w.length>0;});
     var list;
     if (!terms.length){
-      list = [];
-      var seen = {};
-      entries.forEach(function(e){ if (!seen[e.v.id]){ seen[e.v.id]=1; list.push(e); } });
-      statsEl.textContent = 'كل المقاطع - اكتب كلمة أو موضوعاً للبحث في النصوص';
+      statsEl.textContent = '';
+      resEl.innerHTML = '';
+      return;
     } else {
       list = [];
       entries.forEach(function(e){
