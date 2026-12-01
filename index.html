@@ -467,7 +467,7 @@
     }
     var html = '';
     var lim = Math.min(list.length, 60);
-    for (var i=0;i<lim;i++) html += card(list[i], terms);
+    for (var i=0;i<lim;i++) html += card(list[i], (typeof words !== "undefined" && words) || terms);
     if (list.length>lim) html += '<div class="empty">توجد نتائج أخرى - حدّد بحثك أكثر</div>';
     resEl.innerHTML = html;
   }
