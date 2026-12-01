@@ -188,6 +188,7 @@
   input[type=search]::-webkit-search-cancel-button, input[type=search]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
   input[type=search]::-ms-clear { display: none; }
   .chips[hidden] { display: none !important; }
+  .loadstate { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--snip-bg); border: 1px solid var(--line); color: var(--ink-soft); font-size: 13px; text-align: center; }
 </style>
 </head>
 <body>
@@ -214,6 +215,7 @@
     <div class="chips" id="chips" hidden></div>
   </div>
   <div class="stats" id="stats"></div>
+  <div class="loadstate" id="loadstate" hidden></div>
   <div id="results"></div>
 </div>
 
@@ -231,120 +233,49 @@
   <div>النصوص من ترجمات يوتيوب الآلية وقد تحتوي أخطاء تفريغ</div>
 </footer>
 
-<script src="data.js"></script>
-<script src="data1.js?v=1796077566"></script>
-<script src="data2.js?v=1796077566"></script>
-<script src="data3.js?v=1796077566"></script>
-<script src="data4.js?v=1796077566"></script>
-<script src="data5.js?v=1796077566"></script>
-<script src="data6.js?v=1796077566"></script>
-<script src="data7.js?v=1796077566"></script>
-<script src="data8.js?v=1796077566"></script>
-<script src="data9.js?v=1796077566"></script>
-<script src="data10.js?v=1796077566"></script>
-<script src="data11.js?v=1796077566"></script>
-<script src="data12.js?v=1796077566"></script>
-<script src="data13.js?v=1796077566"></script>
-<script src="data14.js?v=1796077566"></script>
-<script src="data15.js?v=1796077566"></script>
-<script src="data16.js?v=1796077566"></script>
-<script src="data17.js?v=1796077566"></script>
-<script src="data18.js?v=1796077566"></script>
-<script src="data19.js?v=1796077566"></script>
-<script src="data20.js?v=1796077566"></script>
-<script src="data21.js?v=1796077566"></script>
-<script src="data22.js?v=1796077566"></script>
-<script src="data23.js?v=1796077566"></script>
-<script src="data24.js?v=1796077566"></script>
-<script src="data25.js?v=1796077566"></script>
-<script src="data26.js?v=1796077566"></script>
-<script src="data27.js?v=1796077566"></script>
-<script src="data28.js?v=1796077566"></script>
-<script src="data29.js?v=1796077566"></script>
-<script src="data30.js?v=1796077566"></script>
-<script src="data31.js?v=1796077566"></script>
-<script src="data32.js?v=1796077566"></script>
-<script src="data33.js?v=1796077566"></script>
-<script src="data34.js?v=1796077566"></script>
-<script src="data35.js?v=1796077566"></script>
-<script src="data36.js?v=1796077566"></script>
-<script src="data37.js?v=1796077566"></script>
-<script src="data38.js?v=1796077566"></script>
-<script src="data39.js?v=1796077566"></script>
-<script src="data40.js?v=1796077566"></script>
-<script src="data41.js?v=1796077566"></script>
-<script src="data42.js?v=1796077566"></script>
-<script src="data43.js?v=1796077566"></script>
-<script src="data44.js?v=1796077566"></script>
-<script src="data45.js?v=1796077566"></script>
-<script src="data46.js?v=1796077566"></script>
-<script src="data47.js?v=1796077566"></script>
-<script src="data48.js?v=1796077566"></script>
-<script src="data49.js?v=1796077566"></script>
-<script src="data50.js?v=1796077566"></script>
-<script src="data51.js?v=1796077566"></script>
-<script src="data52.js?v=1796077566"></script>
-<script src="data53.js?v=1796077566"></script>
-<script src="data54.js?v=1796077566"></script>
-<script src="data55.js?v=1796077566"></script>
-<script src="data56.js?v=1796077566"></script>
-<script src="data57.js?v=1796077566"></script>
-<script src="data58.js?v=1796077566"></script>
-<script src="data59.js?v=1796077566"></script>
-<script src="data60.js?v=1796077566"></script>
-<script src="data61.js?v=1796077566"></script>
-<script src="data62.js?v=1796077566"></script>
-<script src="data63.js?v=1796077566"></script>
-<script src="data64.js?v=1796077566"></script>
-<script src="data65.js?v=1796077566"></script>
-<script src="data66.js?v=1796077566"></script>
-<script src="data67.js?v=1796077566"></script>
-<script src="data68.js?v=1796077566"></script>
-<script src="data69.js?v=1796077566"></script>
-<script src="data70.js?v=1796077566"></script>
-<script src="data71.js?v=1796077566"></script>
-<script src="data72.js?v=1796077566"></script>
-<script src="data73.js?v=1796077566"></script>
-<script src="data74.js?v=1796077566"></script>
-<script src="data75.js?v=1796077566"></script>
-<script src="data76.js?v=1796077566"></script>
-<script src="data77.js?v=1796077566"></script>
-<script src="data78.js?v=1796077566"></script>
-<script src="data79.js?v=1796077566"></script>
-<script src="data80.js?v=1796077566"></script>
-<script src="data81.js?v=1796077566"></script>
-<script src="data82.js?v=1796077566"></script>
-<script src="data83.js?v=1796078400"></script>
-<script src="data84.js?v=1796078400"></script>
-<script src="data85.js?v=1796078400"></script>
-<script src="data86.js?v=1796078400"></script>
-<script src="data87.js?v=1796078400"></script>
-<script src="data88.js?v=1796078400"></script>
-<script src="data89.js?v=1796078400"></script>
-<script src="data90.js?v=1796078400"></script>
-<script src="data91.js?v=1796078400"></script>
-<script src="data92.js?v=1796078400"></script>
-<script src="data93.js?v=1796078400"></script>
-<script src="data94.js?v=1796078400"></script>
-<script src="data95.js?v=1796104238"></script>
-<script src="data96.js?v=1796104238"></script>
-<script src="data97.js?v=1796104238"></script>
-<script src="data98.js?v=1796104238"></script>
-<script src="data99.js?v=1796104238"></script>
-<script src="data100.js?v=1796104238"></script>
-<script src="data101.js?v=1796104238"></script>
-<script src="data102.js?v=1796104238"></script>
-<script src="data103.js?v=1796104238"></script>
-<script src="data104.js?v=1796104238"></script>
-<script src="data105.js?v=1796104238"></script>
-<script src="data106.js?v=1796104238"></script>
-<script src="data107.js?v=1796104238"></script>
-<script src="data108.js?v=1796104238"></script>
-<script src="data109.js?v=1796104238"></script>
-<script src="data110.js?v=1796104238"></script>
 <script>
 (function(){
-  var VIDEOS = window.VIDEOS || [];
+  var VIDEOS = window.VIDEOS = window.VIDEOS || [];
+  var DATA_FILES = ["data.js", "data1.js", "data2.js", "data3.js", "data4.js", "data5.js", "data6.js", "data7.js", "data8.js", "data9.js", "data10.js", "data11.js", "data12.js", "data13.js", "data14.js", "data15.js", "data16.js", "data17.js", "data18.js", "data19.js", "data20.js", "data21.js", "data22.js", "data23.js", "data24.js", "data25.js", "data26.js", "data27.js", "data28.js", "data29.js", "data30.js", "data31.js", "data32.js", "data33.js", "data34.js", "data35.js", "data36.js", "data37.js", "data38.js", "data39.js", "data40.js", "data41.js", "data42.js", "data43.js", "data44.js", "data45.js", "data46.js", "data47.js", "data48.js", "data49.js", "data50.js", "data51.js", "data52.js", "data53.js", "data54.js", "data55.js", "data56.js", "data57.js", "data58.js", "data59.js", "data60.js", "data61.js", "data62.js", "data63.js", "data64.js", "data65.js", "data66.js", "data67.js", "data68.js", "data69.js", "data70.js", "data71.js", "data72.js", "data73.js", "data74.js", "data75.js", "data76.js", "data77.js", "data78.js", "data79.js", "data80.js", "data81.js", "data82.js", "data83.js", "data84.js", "data85.js", "data86.js", "data87.js", "data88.js", "data89.js", "data90.js", "data91.js", "data92.js", "data93.js", "data94.js", "data95.js", "data96.js", "data97.js", "data98.js", "data99.js", "data100.js", "data101.js", "data102.js", "data103.js", "data104.js", "data105.js", "data106.js", "data107.js", "data108.js", "data109.js", "data110.js"];
+  var DATA_VER = '1796108400';
+  var indexedUpTo = 0, loadedCount = 0, loadingStarted = false, loadDone = false;
+  function updateLoadState(){
+    var el = document.getElementById('loadstate');
+    if (!el) return;
+    if (loadDone || !loadingStarted){ el.hidden = true; return; }
+    el.hidden = false;
+    el.textContent = 'جارٍ تحميل الفهرس (' + loadedCount + ' / ' + DATA_FILES.length + ') - النتائج المعروضة الآن جزئية حتى يكتمل التحميل';
+  }
+  function indexNewVideos(){
+    var cur = window.VIDEOS || [];
+    if (indexedUpTo < cur.length){ indexVideos(cur.slice(indexedUpTo)); indexedUpTo = cur.length; }
+  }
+  function ensureLoading(){
+    if (loadingStarted) return;
+    loadingStarted = true;
+    updateLoadState();
+    var i = 0, CONC = 8;
+    function doneOne(){
+      loadedCount++;
+      indexNewVideos();
+      updateLoadState();
+      if (qEl.value.trim()) render();
+    }
+    function next(){
+      if (i >= DATA_FILES.length){ loadDone = true; updateLoadState(); render(); return; }
+      var batch = [];
+      for (var k = 0; k < CONC && i < DATA_FILES.length; k++, i++) batch.push(DATA_FILES[i]);
+      var pending = batch.length;
+      batch.forEach(function(f){
+        var s = document.createElement('script');
+        s.src = f + '?v=' + DATA_VER;
+        s.async = true;
+        s.onload = s.onerror = function(){ doneOne(); if (--pending === 0) next(); };
+        document.head.appendChild(s);
+      });
+    }
+    next();
+  }
 
   /* ---- theme ---- */
   var root = document.documentElement;
@@ -378,13 +309,15 @@
   }
 
   var entries = [];
-  VIDEOS.forEach(function(v){
-    (v.segments||[]).forEach(function(g, gi){
-      var nx = normWithMap(g.x);
-      var ns = normWithMap(g.s||"");
-      entries.push({v:v, g:g, gi:gi, nt:normWithMap(v.title).n, ns:ns.n, nx:nx.n, map:nx.map});
+  function indexVideos(list){
+    list.forEach(function(v){
+      (v.segments||[]).forEach(function(g, gi){
+        var nx = normWithMap(g.x);
+        var ns = normWithMap(g.s||"");
+        entries.push({v:v, g:g, gi:gi, nt:normWithMap(v.title).n, ns:ns.n, nx:nx.n, map:nx.map});
+      });
     });
-  });
+  }
 
   /* ---- topical relevance helpers ---- */
   function variantsOf(w){
@@ -519,7 +452,7 @@
   TOPICS.forEach(function(t){
     var b = document.createElement('button');
     b.className = 'chip'; b.type = 'button'; b.textContent = t;
-    b.addEventListener('click', function(){ qEl.value = t; qEl.focus(); render(); });
+    b.addEventListener('click', function(){ qEl.value = t; qEl.focus(); ensureLoading(); render(); });
     chipsEl.appendChild(b);
   });
 
@@ -567,6 +500,7 @@
 
   var tm;
   qEl.addEventListener('input', function(){ clearTimeout(tm); tm=setTimeout(render, 160); });
+  qEl.addEventListener('input', ensureLoading);
   render();
 })();
 </script>
