@@ -193,7 +193,12 @@
 </head>
 <body>
 <header>
+  <button class="theme-btn" id="themeBtn" type="button">
+    <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <span id="themeLabel">الوضع الليلي</span>
+  </button>
   <div class="brand">فهرس مقاطع ياسر البصري<span class="dot">.</span></div>
+  <p class="tagline">فهرس نصي لمقاطع الشيخ ياسر البصري، مرتب موضوعاً موضوعاً: اكتب ما يشغل بالك - «القلق»، «الوسواس»، «علاج الاكتئاب» - لتصل إلى المقطع من اللحظة التي يتكلم فيها عنه، مع موجز لأهم ما قال</p>
 </header>
 
 <div class="wrap">
@@ -203,10 +208,11 @@
         <span class="icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </span>
-        <input id="q" type="search" enterkeyhint="search" placeholder="اكتب اللي تبغاه بكلامك، مثلاً: مقطع يتكلم فيه الشيخ عن..." autofocus>
+        <input id="q" type="search" enterkeyhint="search" placeholder="ابحث في نصوص المقاطع..." autofocus>
         <button class="clear-btn" id="clearBtn" type="button" aria-label="مسح">✕</button>
       </div>
     </div>
+    <div class="chips" id="chips" hidden></div>
   </div>
   <div class="stats" id="stats"></div>
   <div class="loadstate" id="loadstate" hidden></div>
@@ -215,13 +221,16 @@
 
 <footer>
   <div class="sugg">
-    <button class="sugg-toggle" id="suggToggle" type="button">اقتراحات وشكاوى</button>
+    <button class="sugg-toggle" id="suggToggle" type="button">صندوق الشكاوى والاقتراحات</button>
     <div class="sugg-form" id="suggForm" hidden>
       <textarea id="suggText" rows="3" placeholder="اكتب شكواك أو اقتراحك هنا (بدون اسم ولا بيانات شخصية)"></textarea>
       <button class="btn primary" id="suggSend" type="button">إرسال</button>
       <div class="sugg-msg" id="suggMsg"></div>
     </div>
   </div>
+  <div>القناة: <a href="https://www.youtube.com/@YasserAlbasri" target="_blank" rel="noopener">ياسر حمد ملوح البصري التميمي</a></div>
+  <div>قنوات أخرى: <a href="https://www.youtube.com/@SirajAl-Haschmi" target="_blank" rel="noopener">SirajAl-Haschmi</a><span class="sep">·</span><a href="https://www.youtube.com/@dean_withers_fans" target="_blank" rel="noopener">dean_withers_fans</a></div>
+  <div>النصوص من ترجمات يوتيوب الآلية وقد تحتوي أخطاء تفريغ</div>
 </footer>
 
 <script>
@@ -248,8 +257,8 @@
  "data134.js",
  "data135.js", "data136.js", "data137.js", "data138.js", "data139.js", "data140.js", "data141.js", "data142.js", "data143.js", "data144.js", "data145.js", "data146.js", "data147.js", "data148.js", "data149.js", "data150.js", "data151.js",
   "data152.js", "data153.js", "data154.js", "data155.js", "data156.js", "data157.js", "data158.js", "data159.js", "data160.js", "data161.js", "data162.js", "data163.js", "data164.js", "data165.js", "data166.js", "data167.js",
-  "data168.js", "data169.js"];
-  var DATA_VER = '1796130000';
+  "data168.js", "data169.js", "data170.js", "data171.js", "data172.js", "data173.js", "data174.js", "data175.js", "data176.js", "data177.js", "data178.js", "data179.js", "data180.js", "data181.js", "data182.js", "data183.js", "data184.js", "data185.js", "data186.js", "data187.js", "data188.js", "data189.js"];
+  var DATA_VER = '1796140000';
   var indexedUpTo = 0, loadedCount = 0, loadingStarted = false, loadDone = false;
   function updateLoadState(){
     var el = document.getElementById('loadstate');
@@ -293,10 +302,15 @@
   var root = document.documentElement;
   function setTheme(t, save){
     if (t === 'dark') root.setAttribute('data-theme','dark'); else root.removeAttribute('data-theme');
-    
+    document.getElementById('themeLabel').textContent = (t==='dark') ? 'الوضع النهاري' : 'الوضع الليلي';
     if (save) try { localStorage.setItem('fihris-theme', t); } catch(e){}
   }
-  setTheme('light', false);
+  var init = 'light';
+  try { init = localStorage.getItem('fihris-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch(e){}
+  setTheme(init, false);
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
 
   /* ---- search core ---- */
   function normWithMap(s){
@@ -315,8 +329,6 @@
     return {n: out.join(''), map: map};
   }
 
-  var STOP = {};
-  ('ابغي ابغا ابغى ابي ابى ابا اريد ابحث ادور دور لي لو سمحت مقطع مقاطع فيديو فيديوهات الشيخ شيخ للشيخ ياسر البصري يتكلم يتكلمون تكلم كلام يقول يحكي حكي وهو هو هي هذا هذي هاذا هاذي هذه ذا ذي وش ايش شو ليش ليه وين كيف متى عن على علي من الى الي في فيه فيها مع او و ان انه انها اللي الذي التي يعني كذا كذي زي مثل مثلا مثلاً موضوع قضيه قضية مسالة مسأله مسالة عن حول بخصوص خلال ما هل هي ايه اي لما اذا لو كان كانت يكون تكون عند عندي عندنا معي احد شخص حاجه شي شيء شيئ وكيف منه منها الواحد' ).split(/\s+/).forEach(function(w){ if (w){ var n = normWithMap(w).n; STOP[n] = 1; } });
   var entries = [];
   function indexVideos(list){
     list.forEach(function(v){
@@ -425,35 +437,19 @@
       resEl.innerHTML = '';
       return;
     } else {
-      var words = terms.filter(function(w){ return !STOP[w]; });
-      if (!words.length) words = terms;
-      var rows = [], df = [];
-      words.forEach(function(){ df.push(0); });
+      list = [];
       entries.forEach(function(e){
-        var per = [];
-        for (var ti=0; ti<words.length; ti++){
-          var vs = variantsOf(words[ti]);
+        var sc = 0, strong = false, ok = true;
+        for (var ti=0; ti<terms.length; ti++){
+          var vs = variantsOf(terms[ti]);
           var ct = countHits(e.nt, vs), cs = countHits(e.ns, vs);
           var hp = hitPositions(e.nx, vs);
-          if (ct===0 && cs===0 && hp.length===0){ per.push(null); continue; }
+          if (ct===0 && cs===0 && hp.length===0){ ok = false; break; }
           var ex = effCount(e.nx, hp);
-          var strong = (ct>=1 || cs>=1 || ex>=2);
-          per.push({sc: 4*ct + 5*cs + Math.min(ex*1.5, 22), strong: strong});
-          df[ti]++;
+          if (ct>=1 || cs>=1 || ex>=2) strong = true;
+          sc += 4*ct + 5*cs + Math.min(ex*1.5, 22);
         }
-        rows.push({e:e, per:per});
-      });
-      var N = entries.length || 1, wts = [], wsum = 0;
-      for (var wi=0; wi<words.length; wi++){ wts.push(Math.log(1 + N/(1+df[wi]))); wsum += wts[wi]; }
-      var minFrac = words.length <= 2 ? 0.99 : 0.5;
-      list = [];
-      rows.forEach(function(r){
-        var mw = 0, sc = 0, strong = false;
-        for (var k=0; k<words.length; k++){
-          if (!r.per[k]) continue;
-          mw += wts[k]; sc += r.per[k].sc * wts[k]; if (r.per[k].strong) strong = true;
-        }
-        if (mw > 0 && mw / wsum >= minFrac && strong) list.push({e:r.e, s: sc + (mw / wsum) * 400});
+        if (ok && strong) list.push({e:e, s:sc});
       });
       list.sort(function(a,b){ return b.s-a.s; });
       list = list.map(function(x){ return x.e; });
@@ -466,10 +462,20 @@
     }
     var html = '';
     var lim = Math.min(list.length, 60);
-    for (var i=0;i<lim;i++) html += card(list[i], (typeof words !== "undefined" && words) || terms);
+    for (var i=0;i<lim;i++) html += card(list[i], terms);
     if (list.length>lim) html += '<div class="empty">توجد نتائج أخرى - حدّد بحثك أكثر</div>';
     resEl.innerHTML = html;
   }
+
+  /* ---- topic chips ---- */
+  var TOPICS = ['القلق','الوسواس','نوبات الهلع','الاكتئاب','التفكير الزائد','الثقة بالنفس','العادة السرية','الزواج','الخلافات الزوجية','سيكولوجية النساء','التربية','الأحكام الفقهية'];
+  var chipsEl = document.getElementById('chips');
+  TOPICS.forEach(function(t){
+    var b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.textContent = t;
+    b.addEventListener('click', function(){ qEl.value = t; qEl.focus(); ensureLoading(); render(); });
+    chipsEl.appendChild(b);
+  });
 
   resEl.addEventListener('click', function(ev){
     var b = ev.target.closest('button[data-tr]');
