@@ -424,8 +424,169 @@
     return h;
   }
 
+  /* ---- smart (loose) search: colloquial, synonyms, fuzzy, long descriptions ---- */
+  var STOP = ('مقطع مقاطع فيديو فيديوهات للشيخ الشيخ شيخ ياسر البصري يتكلم يتكلمون يتحدث يقول يحكي يسولف سالفه كلام عن في على من الى الي ابغى ابغا ابغاه ابي ابيه ابى ابحث ادور دور لي لنا وش ايش شو هو هي هذا هذه هذي ذا اللي الذي التي ان انه انها فيه فيها مع او ما لا يا بعد كان كانت يكون حق عند عندي لو اذا ليش كيف وين متى هل كل بس يعني زي مثل شي شيء شيئ بعض كذا هاذا هاذي ذلك تلك الا الى عليه عليها له لها به بها منه منها اللى اللي ذكر ذكره قال قاله يقوله وعن وفي ولو وان').split(' ').map(function(w){return normWithMap(w).n;});
+  var STOPSET = {}; STOP.forEach(function(w){ STOPSET[w]=1; });
+  function isStop(w){
+    if (STOPSET[w]) return true;
+    var s = w.replace(/^[لبوفك]?ال/, '');
+    if (s !== w && STOPSET[s]) return true;
+    if (w.length > 1 && /^[لبوف]/.test(w) && STOPSET[w.slice(1)]) return true;
+    return false;
+  }
+  var SYN_RAW = [
+    {core:['قراند','قرند','جراند','قراند ثفت','جي تي اي','جيتياي','gta','grand theft','قراندي'], wide:['العاب فيديو','لعبه','العاب','بلايستيشن','بلاستيشن','بلي ستيشن','ps5','ps4','قيمنق','قيمر','قيمز','gaming','game','ايكس بوكس','xbox','العاب الفيديو']},
+    {core:['العاب','لعبه','قيمز','قيمنق','قيمر','gaming','game','games','بلايستيشن','بلاستيشن','بلي ستيشن','ps5','ps4','ايكس بوكس','xbox','العاب فيديو','فورتنايت','ببجي','pubg','فري فاير','ماين كرافت','كول اوف ديوتي','فيفا'], wide:['قراند','جي تي اي','gta']},
+    {core:['اكتئاب','كآبه','مكتئب','حزن','حزين','زهق','ضيقه','ضيق','نفسيتي تعبانه','يأس','احباط','طفش','طفشان','كئيب'], wide:['نفسيه']},
+    {core:['قلق','توتر','متوتر','خوف','هلع','رهبه','خايف','قلقان','نوبات هلع','رعب'], wide:[]},
+    {core:['وسواس','موسوس','وساوس','شكوك'], wide:[]},
+    {core:['العاده السريه','استمناء','ادمان','اباحي','اباحيه','بورن','سكس','افلام اباحيه','مشاهد محرمه','شهوه','الشهوه','نظر محرم'], wide:[]},
+    {core:['زواج','تزوج','متزوج','خطبه','زوجتي','زوجه','مرتي','حرمتي','زوجي','عرس','نكاح'], wide:['عشره']},
+    {core:['طلاق','طلقت','مطلقه','خلع','انفصال','فراق'], wide:[]},
+    {core:['والدي','ابوي','امي','والدتي','بر الوالدين','عقوق','ابويا','الوالدين','اهلي'], wide:[]},
+    {core:['جوال','تيك توك','تيكتوك','سناب','سناب شات','انستا','انستقرام','سوشال ميديا','تويتر','مواقع التواصل','واتساب','هاتف'], wide:[]},
+    {core:['فلوس','مال','راتب','ديون','دين','قرض','رزق','ريال','مصاريف','فقر'], wide:[]},
+    {core:['صلاه','صلاتي','تهجد','فجر','خشوع','ترك الصلاه'], wide:[]},
+    {core:['وظيفه','شغل','دوام','عمل','مدير','راتب'], wide:[]},
+    {core:['دراسه','جامعه','مدرسه','اختبار','اختبارات','تخصص','طالب'], wide:[]},
+    {core:['نوم','ارق','سهر','نعاس','ما اقدر انام','اسهر'], wide:[]},
+    {core:['حب','عشق','علاقه','حبيبه','حبيب','بنت','فتاه','تعلق','تعلقت'], wide:[]},
+    {core:['غضب','عصبيه','عصبي','زعل','غضبان','انفعال','اعصاب'], wide:[]},
+    {core:['ثقه بالنفس','ثقه','خجل','رهاب اجتماعي','خجول','احراج','نقص'], wide:[]},
+    {core:['انمي','كرتون','مسلسلات','مسلسل','افلام','فلم','نتفلكس'], wide:[]},
+    {core:['اغاني','موسيقى','غناء','معازف','اغنيه'], wide:[]},
+    {core:['كوره','كره القدم','مباراه','مباريات','هلال','نصر','ملعب','رياضه'], wide:[]},
+    {core:['تدخين','سيجاره','شيشه','فيب','دخان','سجائر'], wide:[]},
+    {core:['تربيه','اطفال','ولدي','بنتي','عيالي','ابنائي','اولادي','طفل','ابني','المراهق','مراهقه','مراهق'], wide:[]},
+    {core:['تفكير زائد','تفكير كثير','كثره التفكير','افكار','افكار سلبيه','دوامه'], wide:[]},
+    {core:['سحر','عين','حسد','مس','جن','رقيه','مسحور','معيون','عفريت','مس شيطاني'], wide:[]},
+    {core:['وحده','وحيد','فراغ','ملل','عزله','انعزال'], wide:[]},
+    {core:['ذنوب','معصيه','توبه','تاب','استغفار','ذنب'], wide:[]}
+  ];
+  var SYN = SYN_RAW.map(function(g){ return {core:g.core.map(function(x){return normWithMap(x).n;}), wide:g.wide.map(function(x){return normWithMap(x).n;})}; });
+  var LEX = {'وش':'ما','ايش':'ما','شو':'ما','ليش':'لماذا','ابغى':'اريد','ابي':'اريد','ابغا':'اريد'};
+  var vocab = null;
+  function buildVocab(){
+    vocab = {};
+    for (var i=0;i<entries.length;i++){
+      var ws = entries[i].nx.split(/\s+/);
+      for (var j=0;j<ws.length;j++){ var w = ws[j]; if (w.length>=4 && w.length<=12) vocab[w] = (vocab[w]||0)+1; }
+    }
+  }
+  function edit1(a, b){
+    if (Math.abs(a.length-b.length) > 1) return false;
+    var i=0, j=0, d=0;
+    while (i<a.length && j<b.length){
+      if (a[i]===b[j]){ i++; j++; continue; }
+      if (++d > 1) return false;
+      if (a.length===b.length){ i++; j++; }
+      else if (a.length>b.length) i++; else j++;
+    }
+    return d + (a.length-i) + (b.length-j) <= 1;
+  }
+  function fuzzyWords(w){
+    if (w.length < 4) return [];
+    if (!vocab) buildVocab();
+    var out = [], k;
+    for (k in vocab){ if (vocab[k] >= 2 && k !== w && edit1(k, w)) out.push(k); if (out.length >= 8) break; }
+    return out;
+  }
+  /* build concepts: each concept = {core:[variants], wide:[variants]} */
+  function buildConcepts(raw){
+    var norm = normWithMap(raw).n;
+    var ws = norm.split(/\s+/).filter(function(w){return w;});
+    var keep = ws.filter(function(w){ return !isStop(w); });
+    if (!keep.length) keep = ws;
+    var used = {}, concepts = [];
+    /* phrase synonym match on the whole query first */
+    SYN.forEach(function(g){
+      var hit = false;
+      g.core.forEach(function(p){
+        if (p.indexOf(' ') >= 0 ? (' '+norm+' ').indexOf(' '+p+' ') >= 0 : false) hit = true;
+      });
+      if (hit){ concepts.push({core:g.core.slice(), wide:g.wide.slice(), key:g.core[0]}); }
+    });
+    keep.forEach(function(w){
+      var bare = w.replace(/^[وفبل]?ال/, '');
+      var forms = [w, bare, w.replace(/^[وفبل]/, '')].filter(function(x){return x.length>=2;});
+      var matched = false;
+      SYN.forEach(function(g){
+        var all = g.core.concat(g.wide);
+        var gm = false;
+        forms.forEach(function(f){
+          g.core.forEach(function(p){ if (p===f || (f.length>=3 && p.indexOf(' ')<0 && (p.replace(/^ال/,'')===f.replace(/^ال/,'')))) gm = true; });
+        });
+        if (gm){
+          matched = true;
+          if (!concepts.some(function(c){return c.key===g.core[0];}))
+            concepts.push({core:g.core.slice(), wide:g.wide.slice(), key:g.core[0]});
+        }
+      });
+      if (!matched){
+        var base = [w];
+        if (bare !== w && bare.length>=3) base.push(bare);
+        var stem = w.replace(/^[وفبل]/, '');
+        if (stem !== w && stem.length>=3) base.push(stem);
+        if (LEX[w]) base.push(LEX[w]);
+        concepts.push({core:base, wide:[], key:w, fuzzy:true});
+      }
+    });
+    return concepts;
+  }
+  function smartSearch(raw, exclude){
+    var concepts = buildConcepts(raw);
+    if (!concepts.length) return {list:[], terms:[]};
+    var termsOut = [];
+    var out = [];
+    var needFuzzy = [];
+    concepts.forEach(function(c){
+      c.core = c.core.filter(function(x){return x.length>=3 || (x.length>=2 && /^[a-z]+$/.test(x)===false && c.fuzzy);});
+      c.wide = c.wide.filter(function(x){return x.length>=3;});
+    });
+    /* fuzzy: for unknown words with no exact hit anywhere, add near spellings */
+    concepts.forEach(function(c){
+      if (!c.fuzzy) return;
+      var any = false;
+      for (var i=0;i<entries.length && !any;i++){ if (hitPositions(entries[i].nx, c.core).length) any = true; }
+      if (!any){
+        var fw = fuzzyWords(c.core[0]);
+        fw.forEach(function(x){ c.core.push(x); });
+      }
+    });
+    var n = concepts.length;
+    var need = n <= 2 ? n : Math.max(2, Math.ceil(n*0.5));
+    if (n === 2) need = 1; /* two loose words: either may be enough, ranking prefers both */
+    entries.forEach(function(e){
+      var matchedC = 0, sc = 0, strong = false;
+      for (var ci=0; ci<concepts.length; ci++){
+        var c = concepts[ci];
+        var ct = countHits(e.nt, c.core), cs = countHits(e.ns, c.core);
+        var hp = hitPositions(e.nx, c.core);
+        var cw = c.wide.length ? hitPositions(e.nx, c.wide).length + countHits(e.nt, c.wide) + countHits(e.ns, c.wide) : 0;
+        var ex = effCount(e.nx, hp);
+        if (ct || cs || hp.length){
+          matchedC++;
+          if (ct || cs || ex >= 2) strong = true;
+          sc += 6*ct + 6*cs + Math.min(ex*2, 24);
+        } else if (cw >= 2){
+          matchedC += 0.6; sc += Math.min(cw*0.5, 6);
+        }
+      }
+      if (matchedC >= need - 0.01 && (strong || matchedC >= 1.5)){
+        sc += matchedC * 20;
+        out.push({e:e, s:sc});
+      }
+    });
+    out.sort(function(a,b){ return b.s-a.s; });
+    var list = [];
+    for (var i=0;i<out.length && list.length<60;i++){ if (!exclude.has(out[i].e)) list.push(out[i].e); }
+    concepts.forEach(function(c){ c.core.forEach(function(x){ termsOut.push(x); }); });
+    return {list:list, terms:termsOut};
+  }
+
+  var renderSeq = 0;
   function render(){
-    var raw = qEl.value.trim();
+    var raw = qEl.value.trim(); renderSeq++;
     clearBtn.classList.toggle('show', !!raw);
     var terms = normWithMap(raw).n.split(/\s+/).filter(function(w){return w.length>0;});
     var list;
@@ -453,15 +614,25 @@
       statsEl.textContent = '';
 
     }
-    if (!list.length){
-      resEl.innerHTML = '<div class="empty">لا توجد نتائج تطابق بحثك. جرّب كلمة أعم أو مرادفاً.</div>';
-      return;
-    }
+    var seq = ++renderSeq;
     var html = '';
     var lim = Math.min(list.length, 60);
     for (var i=0;i<lim;i++) html += card(list[i], terms);
     if (list.length>lim) html += '<div class="empty">توجد نتائج أخرى - حدّد بحثك أكثر</div>';
-    resEl.innerHTML = html;
+    if (list.length >= 6){ resEl.innerHTML = html; return; }
+    resEl.innerHTML = html + '<div class="empty">جارٍ البحث الموسّع في المقاطع بحسب وصفك...</div>';
+    setTimeout(function(){
+      if (seq !== renderSeq) return;
+      var ex = new Set(list);
+      var sr = smartSearch(raw, ex);
+      var h2 = '';
+      if (sr.list.length){
+        if (list.length) h2 += '<div class="empty">نتائج قريبة من وصفك</div>';
+        for (var j=0;j<sr.list.length;j++) h2 += card(sr.list[j], sr.terms);
+      }
+      if (!list.length && !sr.list.length) h2 = '<div class="empty">لا توجد نتائج تطابق وصفك. جرّب كلمات أخرى أو صِف الموضوع بطريقة ثانية.</div>';
+      resEl.innerHTML = html + h2;
+    }, 30);
   }
 
   /* ---- topic chips ---- */
